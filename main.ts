@@ -54,8 +54,8 @@ await runBars({
     const c = closes[closes.length - 1];
     if (c === undefined || open0 === null) return [];
     const held = state.positions.get(SYM);
-    const qty = held ? BigInt(held.qty) : 0n;
-    const cost = held ? BigInt(held.cost_quote_units) : 0n;
+    const qty = held ? held.qty : 0n;
+    const cost = held ? held.cost : 0n;
     const val = held ? state.value(SYM, qty) : 0n;
     const gain = cost > 0n ? (Number(val - cost) / Number(cost)) * 10000 : 0;
     if (qty > 0n && gain > peakGain) peakGain = gain;
